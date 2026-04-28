@@ -1,0 +1,150 @@
+{
+  "descricao": "Exemplos de requisições HTTP para correção — API EventChain (base: http://localhost:8080). Paths: /eventos, /participantes, /palestrantes. Paginação: page, size, sort (ex: sort=nome,asc).",
+  "variaveis": {
+    "baseUrl": "http://localhost:8080",
+    "contentType": "application/json"
+  },
+  "requisicoes": [
+    {
+      "nome": "Listar eventos (paginado)",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/eventos?page=0&size=10&sort=id,asc"
+    },
+    {
+      "nome": "Buscar evento por id",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/eventos/1"
+    },
+    {
+      "nome": "Criar evento",
+      "metodo": "POST",
+      "url": "{{baseUrl}}/eventos",
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "nome": "Meetup Kotlin SP",
+        "data": "2026-08-01T18:30:00",
+        "local": "FIAP Paulista",
+        "descricao": "Encontro da comunidade Kotlin.",
+        "participanteIds": [1],
+        "palestranteIds": [1]
+      }
+    },
+    {
+      "nome": "Atualizar evento",
+      "metodo": "PUT",
+      "url": "{{baseUrl}}/eventos/1",
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "nome": "FIAP Tech Week 2026 (atualizado)",
+        "data": "2026-06-15T09:00:00",
+        "local": "Av. Lins de Vasconcelos, 1222 - Sao Paulo",
+        "descricao": "Descricao revisada.",
+        "participanteIds": [1, 2],
+        "palestranteIds": [1, 2]
+      }
+    },
+    {
+      "nome": "Remover evento",
+      "metodo": "DELETE",
+      "url": "{{baseUrl}}/eventos/1"
+    },
+    {
+      "nome": "Busca eventos por intervalo de datas",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/eventos/busca/intervalo?inicio=2026-01-01T00:00:00&fim=2026-12-31T23:59:59&page=0&size=10&sort=data,asc"
+    },
+    {
+      "nome": "Busca eventos por trecho do local",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/eventos/busca/local?trecho=Paulista&page=0&size=10"
+    },
+    {
+      "nome": "Busca eventos por trecho do nome",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/eventos/busca/nome?trecho=Tech&page=0&size=10"
+    },
+    {
+      "nome": "Listar resumo de eventos (projection: nome e data)",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/eventos/resumo?page=0&size=10&sort=nome,asc"
+    },
+    {
+      "nome": "Resumo de eventos filtrado por nome",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/eventos/resumo/busca/nome?trecho=FIAP&page=0&size=10"
+    },
+    {
+      "nome": "Listar participantes (paginado)",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/participantes?page=0&size=10&sort=id,asc"
+    },
+    {
+      "nome": "Criar participante (CPF valido obrigatorio)",
+      "metodo": "POST",
+      "url": "{{baseUrl}}/participantes",
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "nome": "Carla Souza",
+        "email": "carla.souza@example.com",
+        "cpf": "39053344705"
+      }
+    },
+    {
+      "nome": "Busca participantes por trecho do nome",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/participantes/busca/nome?trecho=Ana&page=0&size=10"
+    },
+    {
+      "nome": "Busca participantes por trecho do email",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/participantes/busca/email?trecho=example.com&page=0&size=10"
+    },
+    {
+      "nome": "Participantes de um evento",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/participantes/busca/evento/1?page=0&size=10"
+    },
+    {
+      "nome": "Listar palestrantes (paginado)",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/palestrantes?page=0&size=10&sort=id,asc"
+    },
+    {
+      "nome": "Criar palestrante",
+      "metodo": "POST",
+      "url": "{{baseUrl}}/palestrantes",
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "nome": "Eduardo Lima",
+        "bio": "Consultor em arquitetura de microsservicos.",
+        "especialidade": "Arquitetura de Software"
+      }
+    },
+    {
+      "nome": "Busca palestrantes por especialidade",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/palestrantes/busca/especialidade?trecho=Java&page=0&size=10"
+    },
+    {
+      "nome": "Busca palestrantes por nome",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/palestrantes/busca/nome?trecho=Carla&page=0&size=10"
+    },
+    {
+      "nome": "Palestrantes de um evento",
+      "metodo": "GET",
+      "url": "{{baseUrl}}/palestrantes/busca/evento/1?page=0&size=10"
+    },
+    {
+      "nome": "Exemplo de erro de validacao (CPF invalido)",
+      "metodo": "POST",
+      "url": "{{baseUrl}}/participantes",
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "nome": "Teste",
+        "email": "invalido",
+        "cpf": "11111111111"
+      }
+    }
+  ]
+}
